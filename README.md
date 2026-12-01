@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ PowerCycle
 
-## Getting Started
+> **Pedalando por um futuro mais verde.**
 
-First, run the development server:
+Site institucional de uma iniciativa fictícia de **aluguel de bicicletas que geram energia limpa**: cada pedalada é convertida em eletricidade para a comunidade. Projeto acadêmico desenvolvido em grupo na **FIAP** (2024), com foco em front-end com Next.js e no primeiro contato com rotas de API.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ✨ Funcionalidades
+
+- 🏠 **Home** com a proposta do projeto e chamadas para ação
+- 🚲 **Produtos / Planos**: planos de aluguel (Básico, Intermediário e Avançado) e mapa com os pontos de retirada (Google Maps embed)
+- 📝 **Cadastro** de usuário (nome, e-mail, CPF, data de nascimento e senha)
+- 🔐 **Login** validando os dados cadastrados
+- 👥 **Sobre nós** com a apresentação da equipe
+- 🔌 **API interna** em `/api/base-usuario` (GET e POST) usando um arquivo JSON como "banco de dados" de estudo
+
+---
+
+## 🛠️ Tecnologias
+
+| Camada | Tecnologia |
+|---|---|
+| Framework | **Next.js 14** (App Router) |
+| UI | **React 18** + CSS por página |
+| Linguagem | **TypeScript** |
+| Estado | Context API (`UserProvider`) |
+| Back-end | Route Handlers do Next.js + `fs` (JSON local) |
+
+---
+
+## 📁 Estrutura
+
+```text
+src/
+├── app/
+│   ├── page.tsx              # Home
+│   ├── Produtos/             # Planos + mapa
+│   ├── Cadastro/             # Formulário de cadastro
+│   ├── Login/                # Login
+│   ├── Sobre/                # Equipe
+│   └── api/base-usuario/     # GET/POST de usuários
+├── components/               # Header e Footer
+├── context/                  # Contexto do usuário logado
+├── data/base.json            # Base de usuários fictícios
+├── styles/                   # CSS de cada página
+└── types.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ▶️ Como rodar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone https://github.com/G-Souto/PowerCycle.git
+cd PowerCycle
+npm install
+npm run dev
+```
 
-## Learn More
+Acesse **http://localhost:3000**.
 
-To learn more about Next.js, take a look at the following resources:
+> As páginas de Cadastro e Login chamam a API em `http://localhost:3000`, então rode na porta padrão.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📚 O que aprendi
 
-## Deploy on Vercel
+- Roteamento com o **App Router** e organização de páginas no Next.js
+- Criação de **Route Handlers** (GET/POST) e leitura/escrita de arquivos no servidor
+- Compartilhamento de estado com **Context API**
+- Trabalho em equipe dividindo telas e responsabilidades
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> ⚠️ Projeto de estudo: a "base de dados" é um JSON local com dados fictícios e as senhas não são criptografadas. Em produção o correto seria um banco de dados real, hash de senha e autenticação com token.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 👨‍💻 Autor
+
+**Gustavo Souto de Melo** — [LinkedIn](https://www.linkedin.com/in/gustavo-souto-melo) · [GitHub](https://github.com/G-Souto)
